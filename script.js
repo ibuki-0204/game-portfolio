@@ -7,7 +7,8 @@ const settings = {
   "personalRoleDetail": "プレイヤーと敵の位置に応じたカメラの追従、攻撃の入力受付、モーションの再生速度を調整しています。",
   "externalLibraries": "Dear ImGui で攻撃調整用の画面を構成し、Effekseer で攻撃時と命中時のエフェクトを再生しています。",
   "externalAssets": "キャラクターのモデルとモーションを組み合わせ、攻撃の姿勢や武器の軌道を確認しています。",
-  "aiUsage": "エフェクト・UIアセットの制作にAIを使用"
+  "aiUsage": "エフェクト・UIアセットの制作にAIを使用",
+  "publishedMedia": true
 };
 function valueOf(key) {
   const value = settings[key];
@@ -18,12 +19,20 @@ document.querySelectorAll("[data-field]").forEach(element => {
   if (value) element.textContent = value;
 });
 
+const feature = document.querySelector("[data-feature]");
+const poster = feature?.querySelector("img");
+if (feature) {
+  const hideFeature = () => { feature.hidden = true; };
+  if (!poster || (poster.complete && !poster.naturalWidth)) hideFeature();
+  else poster.addEventListener("error", hideFeature, {once:true});
+}
+
 if (settings.publishedMedia) {
-  const diagram = document.querySelector("[data-feature]");
   const path = valueOf("personalVideo");
-  if (diagram && path) {
+  if (feature && path) {
     const video = document.createElement("video");
     video.controls = true;
+    if (poster && !feature.hidden) video.poster = poster.src;
     video.playsInline = true;
     video.preload = "metadata";
     video.setAttribute("aria-label","3D Action Game のプレイ映像");
@@ -36,9 +45,9 @@ if (settings.publishedMedia) {
     stage.append(video);
     figure.append(stage,caption);
     video.addEventListener("loadedmetadata", () => {
-      if (video.videoWidth && video.duration > 0) diagram.replaceWith(figure);
+      if (video.videoWidth && video.duration > 0) feature.replaceWith(figure);
     }, {once:true});
-    video.addEventListener("error", () => figure.replaceWith(diagram));
+    video.addEventListener("error", () => figure.replaceWith(feature));
     video.src = path;
   }
   const descriptions = {
