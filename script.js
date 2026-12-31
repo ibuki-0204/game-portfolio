@@ -7,7 +7,7 @@ const settings = {
   "personalRoleDetail": "プレイヤーと敵の位置に応じたカメラの追従、攻撃の入力受付、モーションの再生速度を調整しています。",
   "externalLibraries": "Dear ImGui で攻撃調整用の画面を構成し、Effekseer で攻撃時と命中時のエフェクトを再生しています。",
   "externalAssets": "キャラクターのモデルとモーションを組み合わせ、攻撃の姿勢や武器の軌道を確認しています。",
-  "aiUsage": "エフェクトや UI アセットの制作に AI を利用しています。現段階ではコードにも AI の支援を受けています。"
+  "aiUsage": "エフェクト・UIアセットの制作にAIを使用"
 };
 function valueOf(key) {
   const value = settings[key];
