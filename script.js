@@ -3,107 +3,71 @@ const settings = {
   "school": "ゲーム制作ポートフォリオ",
   "projectName": "3D Action Game",
   "personalPeriod": "８ヵ月",
-  "personalRole": "",
-  "personalRoleDetail": "",
-  "externalLibraries": "Dear ImGui、Effekseer（バージョン・利用条件・学校提供基盤の詳細は要確認）",
-  "externalAssets": "モデル・モーション・背景・音源等の入手元と提出・公開条件を確認中。",
-  "aiUsage": "エフェクト・UIアセット（最終提出予定）",
-  "personalVideoLabel": "準備中"
+  "personalRole": "戦闘カメラと攻撃の操作感の調整",
+  "personalRoleDetail": "プレイヤーと敵の位置に応じたカメラの追従、攻撃の入力受付、モーションの再生速度を調整しています。",
+  "externalLibraries": "Dear ImGui で攻撃調整用の画面を構成し、Effekseer で攻撃時と命中時のエフェクトを再生しています。",
+  "externalAssets": "キャラクターのモデルとモーションを組み合わせ、攻撃の姿勢や武器の軌道を確認しています。",
+  "aiUsage": "エフェクトや UI アセットの制作に AI を利用しています。現段階ではコードにも AI の支援を受けています。"
 };
 function valueOf(key) {
   const value = settings[key];
   return typeof value === "string" ? value.trim() : "";
 }
-
 document.querySelectorAll("[data-field]").forEach(element => {
   const value = valueOf(element.dataset.field);
   if (value) element.textContent = value;
 });
 
-const teamReady = ["teamName", "teamSummary", "teamRole", "teamSize", "teamPeriod", "teamEnvironment", "teamImplementation"].every(key => valueOf(key));
-document.querySelectorAll("[data-team-ready]").forEach(element => { element.hidden = !teamReady; });
-
-document.querySelectorAll("[data-link]").forEach(element => {
-  const urlText = valueOf(element.dataset.link);
-  const label = element.querySelector("[data-link-label]");
-  try {
-    const url = new URL(urlText);
-    if (url.protocol !== "https:" || url.hostname !== "github.com") throw new Error("Invalid GitHub URL");
-    element.href = url.href;
-    element.target = "_blank";
-    element.rel = "noopener noreferrer";
-    element.removeAttribute("aria-disabled");
-    if (label) label.textContent = element.dataset.readyLabel;
-  } catch {
-    element.removeAttribute("href");
-    element.setAttribute("aria-disabled", "true");
-    if (label) label.textContent = element.dataset.emptyLabel;
-  }
-});
-
-document.querySelectorAll("[data-media]").forEach(stage => {
-  const video = stage.querySelector("video[data-video]");
-  const fallback = stage.querySelector(".media-fallback");
-  const caption = stage.parentElement.querySelector("figcaption [data-field]");
-  if (!video || !fallback) return;
-  const path = valueOf(video.dataset.video);
-  const showFallback = () => {
-    video.hidden = true;
-    fallback.hidden = false;
-    if (caption) caption.textContent = path ? "動画未配置・再生不可" : "準備中";
-  };
-  const showVideo = () => {
-    fallback.hidden = true;
-    video.hidden = false;
-  };
-  video.addEventListener("error", showFallback);
-  video.addEventListener("loadedmetadata", showVideo);
-  if (!path) {
-    video.removeAttribute("src");
-    showFallback();
-    return;
-  }
-  if (video.getAttribute("src") !== path) {
+if (settings.publishedMedia) {
+  const diagram = document.querySelector("[data-feature]");
+  const path = valueOf("personalVideo");
+  if (diagram && path) {
+    const video = document.createElement("video");
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.setAttribute("aria-label","3D Action Game のプレイ映像");
+    const figure = document.createElement("figure");
+    figure.className = "media-block";
+    const stage = document.createElement("div");
+    stage.className = "media-stage";
+    const caption = document.createElement("figcaption");
+    caption.textContent = "3D Action Game　開発中のプレイ映像";
+    stage.append(video);
+    figure.append(stage,caption);
+    video.addEventListener("loadedmetadata", () => {
+      if (video.videoWidth && video.duration > 0) diagram.replaceWith(figure);
+    }, {once:true});
+    video.addEventListener("error", () => figure.replaceWith(diagram));
     video.src = path;
-    video.load();
-  } else if (video.error) {
-    showFallback();
-  } else if (video.readyState >= 1) {
-    showVideo();
   }
-});
-
-document.querySelectorAll("[data-evidence]").forEach(figure => {
-  const finalPath = valueOf(figure.dataset.evidence);
-  const trialPath = valueOf(figure.dataset.evidenceFallback);
-  let activePath = finalPath || trialPath;
-  let trial = !finalPath && !!trialPath;
-  if (!activePath) return;
-  const img = figure.querySelector("img");
-  const imageBox = figure.querySelector(".evidence-image");
-  const placeholder = figure.querySelector(".evidence-placeholder");
-  const caption = figure.querySelector("figcaption");
-  if (!img || !imageBox || !placeholder) return;
-  img.loading = "eager";
-  img.addEventListener("load", () => {
-    imageBox.hidden = false; placeholder.hidden = true;
-    if (caption) {
-      const finalCaption = caption.querySelector("[data-caption-final]");
-      const trialCaption = caption.querySelector("[data-caption-trial]");
-      const link = caption.querySelector("[data-evidence-link]");
-      if (finalCaption) finalCaption.hidden = trial;
-      if (trialCaption) trialCaption.hidden = !trial;
-      if (link) link.href = activePath;
-      caption.hidden = false;
-    }
-  });
-  img.addEventListener("error", () => {
-    if (!trial && trialPath && activePath !== trialPath) {
-      trial = true; activePath = trialPath; img.src = activePath;
-      return;
-    }
-    imageBox.hidden = true; placeholder.hidden = false;
-    if (caption) caption.hidden = true;
-  });
-  img.src = activePath;
-});
+  const descriptions = {
+    camera: "戦闘カメラと敵の位置関係",
+    combat: "攻撃の入力とコンボの接続",
+    animation: "攻撃モーションの切り替え",
+    tools: "攻撃調整用エディターとタイムライン",
+    rendering: "ライティングと材質の描画",
+    enemy: "敵の移動と攻撃",
+    effects: "攻撃と命中時のエフェクト"
+  };
+  for (const [id,description] of Object.entries(descriptions)) {
+    const section = document.getElementById(id);
+    const path = valueOf(id+"Image");
+    if (!section || !path) continue;
+    const image = new Image();
+    image.alt = description;
+    image.addEventListener("load", () => {
+      const figure = document.createElement("figure");
+      figure.className = "evidence-block";
+      const link = document.createElement("a");
+      link.className = "evidence-image";
+      link.href = path;
+      link.append(image);
+      const caption = document.createElement("figcaption");
+      caption.textContent = description + "（開発中の画面）";
+      figure.append(link,caption);
+      section.append(figure);
+    }, {once:true});
+    image.src = path;
+  }
+}
