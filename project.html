@@ -1,35 +1,67 @@
 <!DOCTYPE html>
 <html lang="ja" id="top">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#171c26"><title>個人制作 | 田村 維吹 | Portfolio</title><link rel="stylesheet" href="style.css?v=12455820b8d5"><script src="script.js?v=9551ccbd8e4f" defer></script><script src="motion.js" defer></script></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#171c26"><title>個人制作 | 田村 維吹 | Portfolio</title><link rel="stylesheet" href="style.css?v=0a3fab2cb1fe"><script src="script.js?v=38179bf452cb" defer></script><script src="motion.js" defer></script></head>
 <body class="page-personal"><a class="skip-link" href="#main">本文へ移動</a>
-<header class="site-header"><div class="container header-inner"><a class="brand" href="index.html#home"><strong data-field="name">田村 維吹</strong><small>ゲームプログラマー志望</small></a><nav class="main-nav" aria-label="メインナビゲーション"><a href="index.html#about">自己紹介</a><a href="index.html#works" aria-current="page">個人制作</a><a href="index.html#skills">使用技術</a></nav></div></header><main id="main" class="container detail-main">
-<div class="crumb"><a href="index.html#works">← 作品一覧</a><span>個人制作</span></div>
-<section class="detail-intro"><div><h1 data-field="projectName">3D Action Game</h1><p>敵と戦うときに、思い通りに動かせるゲームを目指しています。</p></div><dl class="detail-meta"><div><dt>制作期間</dt><dd data-field="personalPeriod">８ヵ月</dd></div><div><dt>開発</dt><dd>C++ / DirectX 11</dd></div><div><dt>制作形態</dt><dd>個人制作・開発中</dd></div></dl></section>
+<header class="site-header"><div class="container header-inner"><a class="brand" href="index.html#home"><strong data-field="name">田村 維吹</strong></a><nav class="main-nav" aria-label="メインナビゲーション"><a href="index.html#about">自己紹介</a><a href="index.html#works" aria-current="page">個人制作</a><a href="index.html#skills">使用技術</a></nav></div></header><main id="main" class="container detail-main">
+<div class="crumb"><a href="index.html#works">← 作品紹介</a><span>個人制作</span></div>
+<section class="detail-intro"><div><h1 data-field="projectName">3D Action Game</h1><p>敵を追いながら次の一撃を出せるように、カメラの向きと入力の受付時間を調整しました。</p></div><dl class="detail-meta"><div><dt>制作期間</dt><dd data-field="personalPeriod">8ヵ月</dd></div><div><dt>開発</dt><dd>C++ / DirectX 11</dd></div><div><dt>制作形態</dt><dd>個人制作・開発中</dd></div></dl></section>
 <div class="detail-showcase"><div class="detail-film"><figure class="media-block" data-feature>
   <a class="evidence-image" href="images/close-combat.jpg"><img src="images/close-combat.jpg" width="1918" height="1078" alt="剣を構えた敵のすぐ横で、赤いコートのプレイヤーが大剣を振り上げる場面"></a>
   <figcaption>接近戦（開発中の実機画面・2026年12月30日）</figcaption>
-</figure></div><aside class="project-at-glance"><h2>主な実装</h2><a href="#camera"><strong>戦闘カメラ</strong><span>敵・自分の位置関係から追従を調整</span></a><a href="#combat"><strong>攻撃入力</strong><span>判定・入力受付・行動解禁を分離</span></a><a href="#animation"><strong>モーション</strong><span>区間ごとの速度と動作接続</span></a><a href="#tools"><strong>制作エディター</strong><span>3Dプレビューとタイムライン</span></a></aside></div>
+</figure></div><aside class="project-at-glance"><h2>場面ごとの実装解説</h2>
+<a href="#combat"><strong>0:31　コンボ入力</strong><span>次の一撃を受け付ける時間</span></a>
+<a href="#enemy"><strong>1:00　敵の動き</strong><span>技に応じて変わる間合い</span></a>
+<a href="#solutions"><strong>1:20　ジャストガード</strong><span>成功すると増える赤いゲージ</span></a>
+<a href="#camera"><strong>1:29　戦闘カメラ</strong><span>敵を画面に収める角度</span></a>
+</aside></div>
 <div class="project-document">
-<aside class="contents-sidebar"><span>目次</span><nav class="tech-nav" aria-label="技術紹介の目次"><a href="#camera">戦闘カメラ</a><a href="#combat">攻撃入力</a><a href="#animation">アニメーション</a><a href="#tools">開発用エディター</a><a href="#other-technical">描画・敵AI・FX</a><a href="#solutions">検証状況</a><a href="#credits">担当・使用素材</a></nav></aside>
+<aside class="contents-sidebar"><span>目次</span><nav class="tech-nav" aria-label="技術紹介の目次"><a href="#camera">戦闘カメラ</a><a href="#combat">空中コンボ</a><a href="#animation">アニメーション</a><a href="#tools">開発用エディター</a><a href="#other-technical">描画・敵AI・演出</a><a href="#solutions">ジャストガード</a><a href="#credits">担当・使用素材</a></nav></aside>
 <div class="document-body" id="technical">
-<section class="chapter tech-section" id="camera"><p class="chapter-number">01 / カメラ</p><h2>敵との位置関係を保つカメラ</h2><p class="chapter-lead">敵が画面外に出ると戦いにくくなるため、プレイヤーと敵の位置関係を見ながらカメラを調整しています。</p>
-
-<div class="chapter-copy"><p>プレイヤーと敵の相対位置から注視点を決め、追従速度や画面内での位置を調整。通常移動中も戦況が分かることを目標にしています。</p><p class="note">画面端での左右移動やロックオンの切り替えで、敵を見失わないかを検証しています。</p></div></section>
-<section class="chapter tech-section" id="combat"><p class="chapter-number">02 / 戦闘入力</p><h2>入力受付と攻撃判定を分ける</h2><div class="chapter-copy"><p>「次の攻撃を入力できる時間」「敵に当たる時間」「次の行動に移れる時間」を別々に管理しています。たとえば2026年12月29日の試作版では、着地から 0.270 秒で攻撃判定が終わり、0.840 秒で次の行動に移れます。判定終了から次の行動までの間隔は 0.570 秒です。通常攻撃や空中コンボの派生に加え、空中で敵と接触した時のエネミーステップも操作に合わせて調整しています。</p></div></section>
-<section class="chapter tech-section" id="animation"><p class="chapter-number">03 / アニメーション</p><h2>振り始めと振り抜きの速度を分ける</h2><div class="chapter-copy"><p>攻撃の予備動作と振り抜きの速さを変えられるよう、再生速度を区間ごとに設定しています。落下攻撃は開始・落下ループ・着地の3つのモーションを使い、落下と接地のタイミングを分けて扱います。落下中はループを繰り返し、地面に触れた時点で着地動作につなげます。</p></div></section>
-<section class="chapter tool-chapter tech-section" id="tools"><p class="chapter-number">04 / 制作ツール</p><h2>攻撃判定と動きを同じ画面で調整する</h2><div class="chapter-copy"><p>ImGuiを使った3Dプレビュー付きのエディターです。攻撃判定の開始・終了、行動解禁の時刻、区間ごとの再生速度を編集し、キャラクターの動きと判定のタイミングを画面上で確認できます。</p></div></section>
-<section id="other-technical" class="chapter supporting"><h2>その他の実装</h2><article id="rendering"><div><h3>描画</h3><p>C++ と DirectX 11 で構築したレンダラーに Forward+ を採用し、画面をタイルに分けて、各領域の描画に使う光源を絞り込んでいます。PBR材質とSSRを使い、夜間ステージの照明・反射を調整しています。</p></div></article>
-<article id="enemy"><div><h3>敵AI</h3><p>プレイヤーとの距離や戦闘状態から移動と攻撃を切り替えています。</p></div></article>
-<article id="effects"><div><h3>エフェクト</h3><p>Effekseerと描画処理を連携し、攻撃・命中に合わせてエフェクトを再生。</p></div></article></section>
-<section id="solutions" class="chapter verification"><h2>現在の検証状況</h2><p>画面端で左右の移動方向を切り替えたときに敵が見切れないか、落下攻撃で高さが変わっても接地と着地動作がずれないかを確かめています。</p></section>
+<section class="chapter tech-section" id="camera">
+<h2>横移動中も敵を画面に収める</h2>
+<div class="chapter-copy"><p>プレイヤーを追うだけだと、横に走ったときに敵が画面の端から外れてしまいます。そこで、プレイヤーと敵の位置から二人が画面に収まる角度を求め、カメラの向きを左右に補正しています。</p>
+<p>視点が変わってもスティックを前に倒せば画面の奥へ走れるように、移動方向もカメラの向きから計算しています。</p></div>
+<figure class="evidence-block" data-still="images/duel-view.jpg">
+  <a href="images/duel-view.jpg" class="evidence-image"><img src="images/duel-view.jpg" loading="lazy" width="1440" height="810" alt="左手前を走る赤いコートのプレイヤーと、右奥で剣を構える敵"></a>
+  <figcaption>1:31　横移動中のカメラ（開発中のプレイ映像より）</figcaption>
+</figure>
+</section>
+<section class="chapter tech-section" id="combat">
+<h2>打ち上げから空中コンボへ</h2>
+<div class="chapter-copy"><p>地上での通常攻撃では敵を浮かせず、打ち上げ技が当たったときだけ上向きの初速を与えます。空中で追撃するときは、直前の攻撃が当たった位置を基準に、敵が跳ね上がる高さに上限を設けました。</p>
+<p>判定の短い技でも次の一撃を入力しやすくするために、剣の当たり判定と入力の受付時間を分けました。次の動作に移れる時点も技ごとに設定できます。入力を受け付けたら、接地状態と再生中の技から、次に出せる技を絞ります。</p></div>
+<figure class="evidence-block" data-still="images/air-combo.jpg">
+  <a href="images/air-combo.jpg" class="evidence-image"><img src="images/air-combo.jpg" loading="lazy" width="1440" height="810" alt="空中で大剣を振りかぶるプレイヤーと、その右下で体勢を崩す敵"></a>
+  <figcaption>0:44　空中での追撃（開発中のプレイ映像より）</figcaption>
+</figure>
+</section>
+<section class="chapter tech-section" id="animation">
+<h2>落下攻撃の着地を合わせる</h2>
+<div class="chapter-copy"><p>落下攻撃は、どの高さから出すかで地面に着くまでの時間が変わります。そこで動きを「開始」「落下」「着地」に分け、空中にいる間は落下の動きだけを繰り返し、地面に触れた瞬間に着地の動きへ切り替えています。</p></div>
+</section>
+<section class="chapter tech-section" id="tools">
+<h2>剣の動きと攻撃判定を見比べる</h2>
+<div class="chapter-copy"><p>剣を振り始める速さと振り抜く速さを変えると、攻撃判定のタイミングも調整する必要があります。Dear ImGuiで作ったエディターでは、3Dプレビューで剣の軌道を見ながら、タイムライン上で区間ごとの再生速度や判定の開始・終了時刻、次の行動に移れる時刻を編集できます。</p></div>
+</section>
+<section id="other-technical" class="chapter supporting"><h2>描画・敵AI・演出</h2>
+<article id="rendering"><div><h3>夜のステージの光と反射</h3><p>C++とDirectX 11で作ったレンダラーにForward+を採用しました。画面をタイルに分割し、タイルごとに計算に使う光源を絞ります。材質の表現にはPBRを、ステージの映り込みにはスクリーンスペース反射（SSR）を使っています。</p></div></article>
+<article id="enemy"><div><h3>技に合わせて間合いを取る敵AI</h3><p>剣が届く前に敵が振り始めないように、接近から攻撃準備へ移る距離を技ごとに決めました。近づきすぎたときは、横移動に少しずつ後退を加えて距離を取ります。使った直後の技は、待ち時間が終わるまで候補から外します。</p></div>
+<figure class="evidence-block" data-still="images/enemy-distance.jpg">
+  <a href="images/enemy-distance.jpg" class="evidence-image"><img src="images/enemy-distance.jpg" loading="lazy" width="1440" height="810" alt="大剣を構えたプレイヤーに月を背にした敵が近づく場面"></a>
+  <figcaption>1:02　敵が間合いを詰める場面（開発中のプレイ映像より）</figcaption>
+</figure>
+</article>
+<article id="effects"><div><h3>空振りと命中の音を分ける</h3><p>剣を振ったときの斬撃音に、敵の体力が減ったときだけ命中音を重ねます。斬撃や命中時のエフェクトはEffekseerで再生しています。</p></div></article>
+</section>
+<section id="solutions" class="chapter"><h2>ジャストガードの手応え</h2><div class="chapter-copy"><p>背後からの攻撃まで防げないように、プレイヤーの正面と敵がいる方向を比べます。ジャストガードの受付時間は約0.13秒です。ジャストガードに成功したときだけ画面左上の赤いゲージが3分の1増えます。</p></div></section>
 <section aria-label="担当範囲・使用素材" class="detail-content" id="credits">
-<div class="section-heading"><div class="section-title"><h2>担当範囲・使用素材</h2><span class="section-en">CREDITS &amp; SOURCES</span></div></div>
+<div class="section-heading"><div class="section-title"><h2>担当範囲・使用素材</h2></div></div>
 <div class="credits-panel"><dl class="spec-list">
-<div><dt>担当した調整内容</dt><dd data-field="personalRoleDetail">プレイヤーと敵の位置に応じたカメラの追従、攻撃の入力受付、モーションの再生速度を調整しています。</dd></div>
-<div><dt>ライブラリ</dt><dd data-field="externalLibraries">Dear ImGui で攻撃調整用の画面を構成し、Effekseer で攻撃時と命中時のエフェクトを再生しています。</dd></div>
-<div><dt>モデル・モーション</dt><dd data-field="externalAssets">キャラクターのモデルとモーションを組み合わせ、攻撃の姿勢や武器の軌道を確認しています。</dd></div>
-<div><dt>AI の利用</dt><dd data-field="aiUsage">エフェクト・UIアセットの制作にAIを使用</dd></div>
+<div><dt>担当範囲</dt><dd data-field="personalRoleDetail">プレイヤーと敵の位置に応じたカメラの追従、攻撃の入力受付、モーションの再生速度を調整しています。</dd></div>
+<div><dt>ライブラリ</dt><dd data-field="externalLibraries">Dear ImGui（攻撃調整用エディター）、Effekseer（斬撃・命中時のエフェクト）</dd></div>
+<div><dt>モデル・モーション</dt><dd data-field="externalAssets">外部の3Dモデルに攻撃モーションを適用し、キャラクターの姿勢と剣の軌道を確認しています。</dd></div>
+<div><dt>AI利用</dt><dd data-field="aiUsage">エフェクト・UIアセットの制作にAIを使用</dd></div>
 </dl></div>
 </section>
-<div class="return-row"><a href="index.html#works">← 作品一覧に戻る</a></div>
+<div class="return-row"><a href="index.html#works">← 作品紹介に戻る</a></div>
 </div></div></main><footer class="site-footer"><div class="container footer-inner"><strong data-field="name">田村 維吹</strong><span>ゲーム制作ポートフォリオ</span><a href="#top">ページ上部へ ↑</a></div></footer></body></html>

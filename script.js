@@ -2,11 +2,11 @@ const settings = {
   "name": "田村 維吹",
   "school": "ゲーム制作ポートフォリオ",
   "projectName": "3D Action Game",
-  "personalPeriod": "８ヵ月",
-  "personalRole": "戦闘カメラと攻撃の操作感の調整",
+  "personalPeriod": "8ヵ月",
+  "personalRole": "カメラ・攻撃入力・動きの調整",
   "personalRoleDetail": "プレイヤーと敵の位置に応じたカメラの追従、攻撃の入力受付、モーションの再生速度を調整しています。",
-  "externalLibraries": "Dear ImGui で攻撃調整用の画面を構成し、Effekseer で攻撃時と命中時のエフェクトを再生しています。",
-  "externalAssets": "キャラクターのモデルとモーションを組み合わせ、攻撃の姿勢や武器の軌道を確認しています。",
+  "externalLibraries": "Dear ImGui（攻撃調整用エディター）、Effekseer（斬撃・命中時のエフェクト）",
+  "externalAssets": "外部の3Dモデルに攻撃モーションを適用し、キャラクターの姿勢と剣の軌道を確認しています。",
   "aiUsage": "エフェクト・UIアセットの制作にAIを使用",
   "personalVideo": "videos/action-demo.mp4",
   "videoVersion": "43dd2f25ae1d",
@@ -20,6 +20,12 @@ function valueOf(key) {
 document.querySelectorAll("[data-field]").forEach(element => {
   const value = valueOf(element.dataset.field);
   if (value) element.textContent = value;
+});
+
+document.querySelectorAll("[data-still] img").forEach(image => {
+  const hide = () => { image.closest("figure").hidden = true; };
+  if (image.complete && !image.naturalWidth) hide();
+  else image.addEventListener("error", hide, {once:true});
 });
 
 const feature = document.querySelector("[data-feature]");
@@ -50,7 +56,23 @@ if (settings.publishedMedia) {
     video.addEventListener("loadedmetadata", () => {
       if (video.videoWidth && video.duration > 0) feature.replaceWith(figure);
     }, {once:true});
-    video.addEventListener("error", () => figure.replaceWith(feature));
+    const restore = () => {
+      if (!figure.isConnected) return;
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "video-retry";
+      retry.textContent = "ページを再読み込み";
+      retry.addEventListener("click", () => location.reload());
+      const message = document.createElement("div");
+      message.setAttribute("role","alert");
+      message.append("動画を再生できませんでした。", retry);
+      const fallback = feature.hidden ? figure : feature;
+      if (feature.hidden) stage.remove();
+      else figure.replaceWith(feature);
+      fallback.append(message);
+      if (video.src.startsWith("blob:")) URL.revokeObjectURL(video.src);
+    };
+    video.addEventListener("error", restore, {once:true});
     if (settings.videoVersion === "43dd2f25ae1d") {
       const info = document.createElement("span");
       const song = document.createElement("a");
@@ -64,8 +86,11 @@ if (settings.publishedMedia) {
         link.rel = "noopener noreferrer";
         link.style.textDecoration = "underline";
       }
-      info.append("プレイ映像（1分41秒）", document.createElement("br"),
-        "音楽　", song, " / Scott Buckley（", licence, "）", "　抜粋・音量調整・フェード");
+      const edits = document.createElement("span");
+      edits.textContent = "抜粋・音量調整・フェード";
+      edits.style.display = "inline-block";
+      info.append("プレイ映像（1分41秒・約46 MB）", document.createElement("br"),
+        "音楽　", song, " / Scott Buckley（", licence, "）", " ", edits);
       caption.replaceChildren(info);
     }
     if (video.poster) feature.replaceWith(figure);
@@ -75,36 +100,38 @@ if (settings.publishedMedia) {
       video.controls = false;
       const start = document.createElement("button");
       start.type = "button";
-      start.textContent = "▶　プレイ映像を再生";
+      start.textContent = "プレイ映像を再生";
+      start.className = "video-start";
       start.setAttribute("aria-live","polite");
-      Object.assign(start.style, {
-        position:"absolute", inset:"0", margin:"auto", width:"fit-content", height:"fit-content",
-        padding:"13px 21px", background:"rgba(15,24,35,.9)", color:"#fff", borderRadius:"28px",
-        border:"1px solid rgba(255,255,255,.72)", cursor:"pointer", font:"inherit", fontSize:"14px"
-      });
       stage.append(start);
       feature.replaceWith(figure);
       start.addEventListener("click", async () => {
-        start.disabled = true;
+        start.setAttribute("aria-disabled","true");
         start.textContent = "読み込み中…";
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 90000);
         let completed = 0;
         try {
           const pieces = await Promise.all([1,2,3,4].map(async number => {
-            const response = await fetch(path + ".part" + number + "?v=" + settings.videoVersion);
+            const response = await fetch(path + ".part" + number + "?v=" + settings.videoVersion, {signal:controller.signal});
             if (!response.ok) throw Error("Video unavailable");
             const piece = await response.blob();
             if (!piece.size) throw Error("Empty video");
-            start.textContent = "読み込み中　" + (++completed) + " / 4";
+            start.textContent = ++completed === 4 ? "動画を開いています…" : "読み込み中　" + completed + " / 4";
             return piece;
           }));
           const movie = new Blob(pieces, {type:"video/mp4"});
           if (movie.size !== settings.videoBytes) throw Error("Incomplete video");
           video.src = URL.createObjectURL(movie);
           video.controls = true;
+          if (document.activeElement === start) video.focus({preventScroll:true});
           start.remove();
-          video.play().catch(() => { if (video.error) figure.replaceWith(feature); });
+          video.play().catch(() => { if (video.error) restore(); });
         } catch {
-          figure.replaceWith(feature);
+          controller.abort();
+          restore();
+        } finally {
+          clearTimeout(timeout);
         }
       }, {once:true});
     }

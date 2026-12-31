@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ja" id="top">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#171c26"><title>ホーム | 田村 維吹 | Portfolio</title><link rel="stylesheet" href="style.css?v=12455820b8d5"><script src="script.js?v=9551ccbd8e4f" defer></script><script src="motion.js" defer></script></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#171c26"><title>ホーム | 田村 維吹 | Portfolio</title><link rel="stylesheet" href="style.css?v=0a3fab2cb1fe"><script src="script.js?v=38179bf452cb" defer></script><script src="motion.js" defer></script></head>
 <body class="page-home"><a class="skip-link" href="#main">本文へ移動</a>
-<header class="site-header"><div class="container header-inner"><a class="brand" href="index.html#home"><strong data-field="name">田村 維吹</strong><small>ゲームプログラマー志望</small></a><nav class="main-nav" aria-label="メインナビゲーション"><a href="#about">自己紹介</a><a href="#works">個人制作</a><a href="#skills">使用技術</a></nav></div></header><main id="main" class="container home-main">
+<header class="site-header"><div class="container header-inner"><a class="brand" href="index.html#home"><strong data-field="name">田村 維吹</strong></a><nav class="main-nav" aria-label="メインナビゲーション"><a href="#about">自己紹介</a><a href="#works">個人制作</a><a href="#skills">使用技術</a></nav></div></header><main id="main" class="container home-main">
 <section id="home" class="opening">
 <div id="about" class="opening-main"><p class="small-label">ゲームプログラマー志望</p><h1 data-field="name">田村 維吹</h1><p class="school" data-field="school">ゲーム制作ポートフォリオ</p></div>
-<div class="opening-copy"><h2>戦闘の操作感を中心にゲームを制作しています。</h2><p>C++とDirectX 11を使い、敵と戦うときのカメラや、攻撃のつながりを繰り返し調整しています。</p></div>
+<div class="opening-copy"><h2>空中で次の一撃をつなぐには</h2><p>空中で敵を斬るたびに高く浮かせると、やがて剣が届かなくなります。直前の一撃が当たった位置を基準に、敵が浮く高さを抑えました。</p></div>
 </section>
 <section id="works" class="home-work">
 <div class="work-title"><div><p class="small-label">個人制作</p><h2 data-field="projectName">3D Action Game</h2></div><span class="work-status">開発中</span></div>
@@ -13,13 +13,13 @@
   <a class="evidence-image" href="images/air-hit.jpg"><img src="images/air-hit.jpg" width="1918" height="1078" alt="空中で大剣が敵に当たり、火花が散る瞬間"></a>
   <figcaption>空中攻撃（開発中の実機画面・2026年12月30日）</figcaption>
 </figure>
-<div class="film-side"><p class="film-description">刀や大剣を使う3Dアクションゲーム。通常攻撃と空中コンボを組み合わせながら、敵との戦闘を楽しめることを目指しています。</p>
-<dl class="short-spec"><div><dt>制作期間</dt><dd data-field="personalPeriod">８ヵ月</dd></div><div><dt>開発環境</dt><dd>C++ / DirectX 11 / Visual Studio</dd></div><div><dt>制作形態</dt><dd>個人制作</dd></div><div><dt>担当範囲</dt><dd data-field="personalRole">戦闘カメラと攻撃の操作感の調整</dd></div></dl>
-<p class="detail-action"><a class="text-button" href="project.html">実装内容と工夫を見る <span aria-hidden="true">↗</span></a><a href="project.html#credits">担当・使用素材 ↗</a></p>
+<div class="film-side"><p class="film-description">刀や大剣で敵を打ち上げ、空中で追撃するゲームです。同じ攻撃ボタンでも、地上と空中で出せる技が変わります。</p>
+<dl class="short-spec"><div><dt>制作期間</dt><dd data-field="personalPeriod">8ヵ月</dd></div><div><dt>開発環境</dt><dd>C++ / DirectX 11 / Visual Studio</dd></div><div><dt>担当範囲</dt><dd data-field="personalRole">カメラ・攻撃入力・動きの調整</dd></div></dl>
+<p class="detail-action"><a class="text-button" href="project.html">実装の詳細を見る</a><a href="project.html#credits">担当範囲・使用素材</a></p>
 </div></div>
-<div class="work-index"><a href="project.html#camera"><b>01</b><span>戦闘カメラ<small>プレイヤーと敵の位置関係</small></span><i>↗</i></a><a href="project.html#combat"><b>02</b><span>戦闘・アニメーション<small>入力受付、キャンセル、速度調整</small></span><i>↗</i></a><a href="project.html#tools"><b>03</b><span>開発用エディター<small>3Dプレビューと攻撃調整</small></span><i>↗</i></a></div>
+<div class="work-index"><a href="project.html#camera"><span>戦闘カメラ<small>敵が画面から外れにくい角度</small></span></a><a href="project.html#combat"><span>空中コンボ<small>入力のタイミングと敵の浮き方</small></span></a><a href="project.html#tools"><span>開発用エディター<small>3Dプレビューと攻撃調整</small></span></a></div>
 </section>
 
-<section id="skills" class="skills-section"><div class="simple-heading"><h2>使用技術</h2><p>C++とDirectX 11を中心に制作しています。</p></div>
-<dl class="skill-list"><div><dt>C++</dt><dd>入力処理、攻撃状態、カメラ、アニメーション制御</dd></div><div><dt>DirectX 11 / HLSL</dt><dd>モデル描画、Forward+、PBR、SSR</dd></div><div><dt>Dear ImGui</dt><dd>攻撃調整、アニメーション用エディター</dd></div><div><dt>Effekseer</dt><dd>エフェクト再生、ゲーム描画との連携</dd></div><div><dt>Blender / Unreal Engine 5</dt><dd>モデル・モーション素材の確認、制作経験</dd></div></dl>
+<section id="skills" class="skills-section"><div class="simple-heading"><h2>使用技術</h2></div>
+<dl class="skill-list"><div><dt>C++</dt><dd>入力処理、攻撃状態、カメラ、アニメーション制御</dd></div><div><dt>DirectX 11 / HLSL</dt><dd>自作レンダラーでのモデル描画、Forward+、PBR、SSR</dd></div><div><dt>Dear ImGui</dt><dd>攻撃調整、アニメーション用エディター</dd></div><div><dt>Effekseer</dt><dd>エフェクト再生、ゲーム描画との連携</dd></div><div><dt>Blender / Unreal Engine 5</dt><dd>モデルやモーションの確認、ゲーム制作</dd></div></dl>
 </section></main><footer class="site-footer"><div class="container footer-inner"><strong data-field="name">田村 維吹</strong><span>ゲーム制作ポートフォリオ</span><a href="#top">ページ上部へ ↑</a></div></footer></body></html>
