@@ -8,6 +8,9 @@ const settings = {
   "externalLibraries": "Dear ImGui で攻撃調整用の画面を構成し、Effekseer で攻撃時と命中時のエフェクトを再生しています。",
   "externalAssets": "キャラクターのモデルとモーションを組み合わせ、攻撃の姿勢や武器の軌道を確認しています。",
   "aiUsage": "エフェクト・UIアセットの制作にAIを使用",
+  "personalVideo": "videos/action-demo.mp4",
+  "videoVersion": "43dd2f25ae1d",
+  "videoBytes": 46089111,
   "publishedMedia": true
 };
 function valueOf(key) {
@@ -48,7 +51,63 @@ if (settings.publishedMedia) {
       if (video.videoWidth && video.duration > 0) feature.replaceWith(figure);
     }, {once:true});
     video.addEventListener("error", () => figure.replaceWith(feature));
-    video.src = path;
+    if (settings.videoVersion === "43dd2f25ae1d") {
+      const info = document.createElement("span");
+      const song = document.createElement("a");
+      song.href = "https://www.scottbuckley.com.au/library/the-summoning/";
+      song.textContent = "The Summoning";
+      const licence = document.createElement("a");
+      licence.href = "https://creativecommons.org/licenses/by/4.0/";
+      licence.textContent = "CC BY 4.0";
+      for (const link of [song, licence]) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.style.textDecoration = "underline";
+      }
+      info.append("プレイ映像（1分41秒）", document.createElement("br"),
+        "音楽　", song, " / Scott Buckley（", licence, "）", "　抜粋・音量調整・フェード");
+      caption.replaceChildren(info);
+    }
+    if (video.poster) feature.replaceWith(figure);
+    if (location.protocol === "file:") {
+      video.src = path;
+    } else {
+      video.controls = false;
+      const start = document.createElement("button");
+      start.type = "button";
+      start.textContent = "▶　プレイ映像を再生";
+      start.setAttribute("aria-live","polite");
+      Object.assign(start.style, {
+        position:"absolute", inset:"0", margin:"auto", width:"fit-content", height:"fit-content",
+        padding:"13px 21px", background:"rgba(15,24,35,.9)", color:"#fff", borderRadius:"28px",
+        border:"1px solid rgba(255,255,255,.72)", cursor:"pointer", font:"inherit", fontSize:"14px"
+      });
+      stage.append(start);
+      feature.replaceWith(figure);
+      start.addEventListener("click", async () => {
+        start.disabled = true;
+        start.textContent = "読み込み中…";
+        let completed = 0;
+        try {
+          const pieces = await Promise.all([1,2,3,4].map(async number => {
+            const response = await fetch(path + ".part" + number + "?v=" + settings.videoVersion);
+            if (!response.ok) throw Error("Video unavailable");
+            const piece = await response.blob();
+            if (!piece.size) throw Error("Empty video");
+            start.textContent = "読み込み中　" + (++completed) + " / 4";
+            return piece;
+          }));
+          const movie = new Blob(pieces, {type:"video/mp4"});
+          if (movie.size !== settings.videoBytes) throw Error("Incomplete video");
+          video.src = URL.createObjectURL(movie);
+          video.controls = true;
+          start.remove();
+          video.play().catch(() => { if (video.error) figure.replaceWith(feature); });
+        } catch {
+          figure.replaceWith(feature);
+        }
+      }, {once:true});
+    }
   }
   const descriptions = {
     camera: "戦闘カメラと敵の位置関係",
