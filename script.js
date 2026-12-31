@@ -1,5 +1,5 @@
 const settings = {
-  "name": "ibuki-0204",
+  "name": "田村 維吹",
   "school": "ゲーム制作ポートフォリオ",
   "projectName": "3D Action Game",
   "personalPeriod": "８ヵ月",
