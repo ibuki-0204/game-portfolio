@@ -20,7 +20,7 @@
 <section class="chapter tech-section" id="camera">
 <h2>横移動中も敵を画面に収める</h2>
 <div class="chapter-copy"><p>プレイヤーを追うだけだと、横に走ったときに敵が画面の端から外れてしまいます。そこで、プレイヤーと敵の位置から二人が画面に収まる角度を求め、カメラの向きを左右に補正しています。</p>
-<p>視点が変わってもスティックを前に倒せば画面の奥へ走れるように、移動方向もカメラの向きから計算しています。</p></div>
+<p>視点が変わっても前方向を入力すると画面の奥へ走れるように、カメラの向きを基準に移動方向を決めました。</p></div>
 <figure class="evidence-block" data-still="images/duel-view.jpg">
   <a href="images/duel-view.jpg" class="evidence-image"><img src="images/duel-view.jpg" loading="lazy" width="1440" height="810" alt="左手前を走る赤いコートのプレイヤーと、右奥で剣を構える敵"></a>
   <figcaption>1:31　横移動中のカメラ（開発中のプレイ映像より）</figcaption>
